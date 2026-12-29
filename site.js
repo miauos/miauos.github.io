@@ -1,5 +1,5 @@
 // DOWNLOAD: link do instalador. Vazio = os botoes mostram "Download em breve".
-const DOWNLOAD_URL = "";
+const DOWNLOAD_URL = "https://github.com/miauos/miauos.github.io/releases/latest/download/MiauOS-MAX.exe";
 
 const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 document.querySelectorAll("[data-dl]").forEach(a => { if (DOWNLOAD_URL) { a.href = DOWNLOAD_URL; a.textContent = "Baixar para Windows 11"; } });
