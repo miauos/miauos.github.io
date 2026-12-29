@@ -24,7 +24,7 @@ $("bento").innerHTML = [
   ["", svg("clip"), "Área de transferência", "Histórico criptografado, que fica só no seu PC."],
   ["", svg("bolt"), "Otimizador", "Processos, inicialização e limpeza, com explicação antes de cada ação."],
   ["", svg("game"), "Gaming Mode", "Desliga os efeitos quando reconhece um jogo em tela cheia."],
-  ["", `<img src="img/g1.webp" alt="" width="84" height="84" loading="lazy" style="justify-self:start">`, "Modo Gatos", "Oito gatos voando pela tela, cada um no seu canto. Os cliques passam por eles."]
+  ["", `<img src="img/g1.webp" alt="" width="84" height="84" loading="lazy" style="justify-self:start">`, "Modo Gatos", "Oito gatos voando pela tela, cada um no seu canto. Clique em um: ele mia, gira e foge."]
 ].map(([w, p, t, d]) => `<article class="glass ${w}"><div class="p">${p}</div><h3>${t}</h3><p>${d}</p></article>`).join("");
 
 const k = s => s.split("+").map(x => `<kbd>${x}</kbd>`).join(" ");
@@ -53,11 +53,16 @@ $("desk").addEventListener("keydown", e => { if (e.key === "Escape") spot.hidden
 const clock = () => $("clock").textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); clock(); setInterval(clock, 2e4);
 
 // gatos: cada um segue seu caminho e se afasta dos vizinhos
-const herd = Array.from({ length: 8 }, (_, i) => { const el = new Image(); el.alt = ""; cats.append(el); return { el, x: (i % 4 + .5) / 4, y: i < 4 ? .25 : .68, a: i * 2.4, s: .035 + i % 3 * .012 }; }); let flying = 0, last = 0;
+const herd = Array.from({ length: 8 }, (_, i) => { const el = new Image(); el.alt = ""; cats.append(el); el.draggable = false; el.onclick = e => pet(i, e); return { el, x: (i % 4 + .5) / 4, y: i < 4 ? .25 : .68, a: i * 2.4, s: .035 + i % 3 * .012 }; }); let flying = 0, last = 0;
 function place(dt) {
-  const W = cats.clientWidth, H = cats.clientHeight; for (const c of herd) { let vx = Math.cos(c.a) * c.s, vy = Math.sin(c.a) * c.s; for (const o of herd) if (o !== c) { const dx = c.x - o.x, dy = (c.y - o.y) * H / W, d = Math.hypot(dx, dy) || .01; if (d < .22) { vx += dx / d * (.22 - d) * .7; vy += dy / d * (.22 - d) * .7; } } c.x += vx * dt; c.y += vy * dt * W / H; if (c.x < .06 || c.x > .94) c.a = Math.PI - c.a; if (c.y < .14 || c.y > .82) c.a = -c.a; c.x = Math.min(.94, Math.max(.06, c.x)); c.y = Math.min(.82, Math.max(.14, c.y)); c.el.style.transform = `translate(${c.x * W}px,${c.y * H}px) translate(-50%,-50%) rotate(${Math.sin(c.a + c.x * 9) * 9}deg)`; }
+  const W = cats.clientWidth, H = cats.clientHeight; for (const c of herd) { let vx = Math.cos(c.a) * c.s, vy = Math.sin(c.a) * c.s; for (const o of herd) if (o !== c) { const dx = c.x - o.x, dy = (c.y - o.y) * H / W, d = Math.hypot(dx, dy) || .01; if (d < .22) { vx += dx / d * (.22 - d) * .7; vy += dy / d * (.22 - d) * .7; } } if (c.d > 0) { vx += Math.cos(c.a) * .42 * c.d; vy += Math.sin(c.a) * .42 * c.d; c.d -= dt / .9; } c.x += vx * dt; c.y += vy * dt * W / H; if (c.x < .06 || c.x > .94) c.a = Math.PI - c.a; if (c.y < .14 || c.y > .82) c.a = -c.a; c.x = Math.min(.94, Math.max(.06, c.x)); c.y = Math.min(.82, Math.max(.14, c.y)); c.el.style.transform = `translate(${c.x * W}px,${c.y * H}px) translate(-50%,-50%) rotate(${Math.sin(c.a + c.x * 9) * 9}deg)`; }
 }
 const loop = t => { place(Math.min(.05, (t - last) / 1e3)); last = t; flying = cats.classList.contains("on") && seen ? requestAnimationFrame(loop) : 0; }; let seen = true;
+function pet(i, e) {
+  const c = herd[i], r = c.el.getBoundingClientRect(); c.a = Math.atan2(r.top + r.height / 2 - e.clientY, r.left + r.width / 2 - e.clientX); c.d = 1;
+  if (!still) c.el.animate([{ rotate: "0deg", scale: .72 }, { scale: 1.08, offset: .7 }, { rotate: "360deg", scale: 1 }], { duration: 650, easing: "ease-in-out" });
+  const b = document.createElement("b"); b.textContent = ["miau!", "miau ♥", "prrr ♥", "nhau!"][Math.random() * 4 | 0]; b.style.left = c.x * 100 + "%"; b.style.top = c.y * 100 + "%"; cats.append(b); b.animate([{ opacity: 0, translate: "-50% -30px" }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .7 }, { opacity: 0, translate: "-50% -84px" }], 1200).onfinish = () => b.remove();
+}
 function fly() { for (const [i, c] of herd.entries()) if (!c.el.src) c.el.src = `img/g${i + 1}.webp`; place(0); if (!flying && !still && cats.classList.contains("on")) { last = performance.now(); flying = requestAnimationFrame(loop); } }
 const eye = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen && cats.classList.contains("on")) fly(); }); eye.observe($("desk"));
 
