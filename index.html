@@ -12,7 +12,7 @@
 <link rel="icon" type="image/webp" href="img/icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="preload" as="image" href="img/icon.webp" type="image/webp">
 </head>
 <body>
@@ -20,7 +20,7 @@
 
 <nav class="glass" data-lens aria-label="Principal">
   <a class="brand" href="#topo"><img src="img/icon.webp" alt="" width="34" height="34">MiauOS MAX</a>
-  <div class="links" data-mag=".14"><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><a href="#seguranca">Segurança</a><a href="#duvidas">Dúvidas</a></div>
+  <div class="links" data-mag=".14"><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><a href="#seguranca">Segurança</a><a href="#duvidas">Dúvidas</a><a href="#novidades">Novidades</a></div>
   <a class="btn dark small" href="#download">Baixar</a>
 </nav>
 
@@ -81,8 +81,24 @@
     <details class="glass"><summary>Todas as janelas do Windows ficam em vidro?</summary><p>Não. O vidro vale para as telas do MiauOS MAX, incluindo o Explorador novo. Configurações, Bloco de Notas e outros apps recebem as animações, mas continuam iguais por dentro.</p></details>
     <details class="glass"><summary>O Windows pode mostrar um aviso ao abrir?</summary><p>Pode. O instalador ainda não tem assinatura digital, então o SmartScreen pode avisar que o editor é desconhecido.</p></details>
     <details class="glass"><summary>Como sei que baixei o arquivo certo?</summary><p>Compare o SHA256 do seu arquivo com o que está na <a href="https://github.com/miauos/miauos.github.io/releases/latest">página da versão</a>. Se forem iguais, é o arquivo original.</p></details>
-    <details class="glass"><summary>E enquanto eu jogo?</summary><p>O Gaming Mode desliga os efeitos quando reconhece um jogo em tela cheia. Se ele não reconhecer o seu, adicione na lista de jogos.</p></details>
+    <details class="glass"><summary>E enquanto eu jogo?</summary><p>O Gaming Mode pausa as animações das janelas quando reconhece um jogo. O Launchpad e o Alt+Tab continuam funcionando em tela cheia. Se ele não reconhecer o seu, adicione na lista de jogos.</p></details>
     <details class="glass"><summary>Os gatos pesam?</summary><p>Um pouco. O Modo Gatos usa cerca de 40% de um núcleo do processador enquanto está ligado. Desligado, não usa nada.</p></details>
+  </div>
+</section>
+
+<!-- Versao nova: copie um <details>, coloque no topo e deixe so ele com "open". -->
+<section id="novidades" class="wrap two">
+  <div><h2>Novidades</h2><p>O que mudou em cada versão. A mais nova vem primeiro.</p></div>
+  <div class="faq log" data-mag=".03">
+    <details class="glass" open><summary><b>1.0.8</b> Dock sempre normal<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>Com um jogo aberto, o Dock continua de vidro e os ícones crescem com o cursor.</li><li>Cliques no Dock não se perdem mais quando a mão mexe um pouco.</li><li>Um app que abre atrás das outras janelas vem para a frente.</li><li>Fim da parada de cerca de 1 segundo que se repetia a cada leitura das notificações.</li></ul></details>
+    <details class="glass"><summary><b>1.0.7</b> Tela cheia e mais leve<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>Launchpad e Alt+Tab funcionam em tela cheia e durante os jogos.</li><li>A busca do Launchpad responde na hora.</li><li>Menos uso de memória e de processador.</li><li>As animações das janelas pausam quando o PC está no limite.</li></ul></details>
+    <details class="glass"><summary><b>1.0.6</b> Avisos mais confiáveis<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>A versão mais nova é encontrada sozinha na hora de enviar um aviso.</li></ul></details>
+    <details class="glass"><summary><b>1.0.5</b> Avisos mais rápidos<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>O aviso de versão nova chega em cerca de 5 minutos.</li></ul></details>
+    <details class="glass"><summary><b>1.0.4</b> Key por computador<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>O MiauOS passa a pedir uma key, e cada key vale para um PC.</li></ul></details>
+    <details class="glass"><summary><b>1.0.3</b> Seus apps primeiro<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>Launchpad e busca mostram primeiro os apps que você mais usa. Essa conta fica só no seu PC.</li><li>Aviso dentro do MiauOS quando sai uma versão nova.</li><li>A barra superior volta sozinha se sumir.</li></ul></details>
+    <details class="glass"><summary><b>1.0.2</b> Gatos clicáveis<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>No Modo Gatos, clique em um gato: ele mia, gira e foge.</li></ul></details>
+    <details class="glass"><summary><b>1.0.1</b> Ícones de vidro 3D<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>Quatro estilos de ícone: formato original em vidro, normal, tudo quadrado ou tudo círculo.</li><li>Fechar e forçar encerramento no botão direito do Dock.</li></ul></details>
+    <details class="glass"><summary><b>1.0.0</b> Primeira versão<time datetime="2026-12-29">29 de dezembro de 2026</time></summary><ul><li>Dock, barra superior, Explorador, Spotlight, Launchpad, Mission Control e animações de janela em um só instalador.</li></ul></details>
   </div>
 </section>
 
